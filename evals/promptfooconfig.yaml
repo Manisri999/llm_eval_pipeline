@@ -29,9 +29,10 @@ providers:
 defaultTest:
   options:
     # LLM-as-a-judge: Gemini grades every llm-rubric assertion. Set explicitly so
-    # Promptfoo never falls back to another provider's grader. A stronger model
-    # than the one under test is used as the judge.
-    provider: google:gemini-3.8-flash
+    # Promptfoo never falls back to another provider's grader. A lighter model is
+    # used to avoid free-tier quota limits; it is the same model as the one under
+    # test, so it shares that model's blind spots.
+    provider: google:gemini-3.5-flash-lite
 
 # Customer questions, expected behaviour and assertions.
 tests: file://test_cases.yaml

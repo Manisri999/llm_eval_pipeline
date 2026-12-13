@@ -1,6 +1,6 @@
 # ShopEase LLM evaluation quality gate
 #
-# On every push or pull request to dev, this workflow runs the
+# On every push or pull request to dev or main, this workflow runs the
 # Promptfoo evaluation in evals/promptfooconfig.yaml against Gemini.
 # If any assertion fails, Promptfoo exits with code 100, the "Run Promptfoo
 # evaluation" step fails, and so the job and the workflow fail (red check).
@@ -14,15 +14,16 @@
 
 name: ShopEase LLM Evaluation
 
-# Testing phase: runs on dev only.
-# TODO: add "- main" under both branches lists when testing is complete.
+# Runs on dev (workshop development) and main (quality gate before release).
 on:
   push:
     branches:
       - dev
+      - main
   pull_request:
     branches:
       - dev
+      - main
 
 # Read-only access to the repository is all this workflow needs.
 permissions:
